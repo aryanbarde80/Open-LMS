@@ -1,0 +1,37 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: veolms-postgres
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-veolms}
+      POSTGRES_USER: ${POSTGRES_USER:-veolms}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-veolms}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - veolms-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-veolms} -d ${POSTGRES_DB:-veolms}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: veolms-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-veolms}
+      DB_USERNAME: ${POSTGRES_USER:-veolms}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:-veolms}
+      SERVER_PORT: 8080
+    ports:
+      - "${BACKEND_PORT:-8080}:8080"
+
+volumes:
+  veolms-postgres-data:

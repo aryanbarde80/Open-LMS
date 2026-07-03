@@ -1,0 +1,35 @@
+# Build output
+target/
+*/target/
+
+# Java
+*.class
+*.jar
+*.war
+*.ear
+
+# Environment
+.env
+*.env.local
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/
+*.log
+
+# Maven
+.mvn/timing.properties
+
+# Local verification tooling
+.codex-tools/
+
+# Docker data
+postgres-data/
