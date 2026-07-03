@@ -1,17 +1,18 @@
 services:
-  postgres:
-    image: postgres:16-alpine
-    container_name: veolms-postgres
+  mysql:
+    image: mysql:8.4
+    container_name: veolms-mysql
     environment:
-      POSTGRES_DB: ${POSTGRES_DB:-veolms}
-      POSTGRES_USER: ${POSTGRES_USER:-veolms}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-veolms}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-veolms}
+      MYSQL_USER: ${MYSQL_USER:-veolms}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-veolms}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root-change-me}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "${MYSQL_PORT:-3306}:3306"
     volumes:
-      - veolms-postgres-data:/var/lib/postgresql/data
+      - veolms-mysql-data:/var/lib/mysql
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-veolms} -d ${POSTGRES_DB:-veolms}"]
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u$${MYSQL_USER} -p$${MYSQL_PASSWORD}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -22,16 +23,16 @@ services:
       dockerfile: docker/Dockerfile
     container_name: veolms-backend
     depends_on:
-      postgres:
+      mysql:
         condition: service_healthy
     environment:
       SPRING_PROFILES_ACTIVE: ${SPRING_PROFILES_ACTIVE:-dev}
-      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB:-veolms}
-      DB_USERNAME: ${POSTGRES_USER:-veolms}
-      DB_PASSWORD: ${POSTGRES_PASSWORD:-veolms}
+      DB_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-veolms}?createDatabaseIfNotExist=true&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC
+      DB_USERNAME: ${MYSQL_USER:-veolms}
+      DB_PASSWORD: ${MYSQL_PASSWORD:-veolms}
       SERVER_PORT: 8080
     ports:
       - "${BACKEND_PORT:-8080}:8080"
 
 volumes:
-  veolms-postgres-data:
+  veolms-mysql-data:

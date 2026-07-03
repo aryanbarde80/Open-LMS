@@ -1,6 +1,6 @@
 # VeoLMS
 
-VeoLMS is a production-grade Learning Management System backend skeleton built with Java 17, Spring Boot 3, Maven, PostgreSQL, Flyway, and enterprise-oriented package boundaries.
+VeoLMS is a production-grade Learning Management System backend skeleton built with Java 17, Spring Boot 3, Maven, MySQL, Flyway, and enterprise-oriented package boundaries.
 
 This repository currently contains only the initial architecture scaffold. It intentionally does not include business logic, authentication implementation, APIs, database entities, UI, payments, or temporary/demo code.
 
@@ -12,21 +12,21 @@ The project uses a Maven multi-module layout with a root aggregator and a dedica
 
 ```text
 .
-├── backend/
-│   ├── pom.xml
-│   └── src/
-│       ├── main/
-│       │   ├── java/com/veolms/
-│       │   └── resources/
-│       └── test/java/
-├── docker/
-│   └── Dockerfile
-├── docker-compose.yml
-├── .github/workflows/
-├── .env.example
-├── .gitignore
-├── pom.xml
-└── README.md
++-- backend/
+|   +-- pom.xml
+|   +-- src/
+|       +-- main/
+|       |   +-- java/com/veolms/
+|       |   +-- resources/
+|       +-- test/java/
++-- docker/
+|   +-- Dockerfile
++-- docker-compose.yml
++-- .github/workflows/
++-- .env.example
++-- .gitignore
++-- pom.xml
++-- README.md
 ```
 
 ### Backend Packages
@@ -78,7 +78,7 @@ The project uses a Maven multi-module layout with a root aggregator and a dedica
 - Java 17
 - Spring Boot 3.x
 - Maven
-- PostgreSQL
+- MySQL
 - Spring Data JPA
 - Spring Security dependency
 - Bean Validation
